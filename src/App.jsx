@@ -12,9 +12,7 @@ const mystate = {
 function App() {
   const [state, dispatch] = useReducer(reducer, mystate)
   return (
-    <Mycontext.Provider value={{ state, dispatch }}>
-      <LikesDislikes />
-    </Mycontext.Provider>
+    <LikesDislikes />
   )
 }
 

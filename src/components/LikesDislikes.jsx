@@ -1,20 +1,24 @@
 import { useContext } from "react";
 import Mycontext from "../context/MyContext";
+import { useDispatch, useSelector } from "react-redux";
+import { likesCount, dislikesCount, resetCount } from "../features/counter/counterSlice";
 
 const LikesDislikes = () => {
-    const { state, dispatch } = useContext(Mycontext);
-    const { likes, dislikes } = state;
+    const { likes, dislikes } = useSelector((state) => state.likesDislikes);
+    const dispatch = useDispatch()
+
+
 
     // Handlers for likes, dislikes, and reset actions
-    const handleLikes = () => {
-        dispatch({ type: "LIKE" });
-    }
-    const handleDisLikes = () => {
-        dispatch({ type: "DISLIKE" });
-    }
-    const handleReset = () => {
-        dispatch({ type: "RESET" });
-    }
+    // const handleLikes = () => {
+    //     dispatch({ type: "LIKE" });
+    // }
+    // const handleDisLikes = () => {
+    //     dispatch({ type: "DISLIKE" });
+    // }
+    // const handleReset = () => {
+    //     dispatch({ type: "RESET" });
+    // }
     return (
         <div className="h-screen flex items-center justify-center">
             <div className="p-6 rounded-lg shadow-lg">
@@ -24,9 +28,9 @@ const LikesDislikes = () => {
                     <p>Dislikes: <span className="text-red-600 font-bold">{dislikes}</span></p>
                 </div>
                 <div className="flex justify-around gap-2 mt-4">
-                    <button onClick={handleLikes} className="py-1 px-5 rounded bg-green-600 text-white outline-none">Likes</button>
-                    <button onClick={handleDisLikes} className="py-1 px-5 rounded bg-red-600 text-white outline-none">Dislikes</button>
-                    <button onClick={handleReset} className="py-1 px-5 rounded bg-gray-600 text-white outline-none">Reset</button>
+                    <button onClick={() => dispatch(likesCount())} className="py-1 px-5 rounded bg-green-600 text-white outline-none">Likes</button>
+                    <button onClick={() => dispatch(dislikesCount())} className="py-1 px-5 rounded bg-red-600 text-white outline-none">Dislikes</button>
+                    <button onClick={() => dispatch(resetCount())} className="py-1 px-5 rounded bg-gray-600 text-white outline-none">Reset</button>
                 </div>
             </div>
         </div>
